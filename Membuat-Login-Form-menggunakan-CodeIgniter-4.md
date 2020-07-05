@@ -10,21 +10,21 @@ menggunakan Git.
 Source CodeIgniter dapat didownload melalui https://codeigniter.com/download. 
 Kemudian extract file hasil download, letakkan di document root web yang akan dibuat (misal:htdocs di XAMPP).
 
-//image 1
+![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.1.jpg)
 
-Setelah itu untuk menjalankan gunakan command line console dengan masuk ke folder aplikasi, misalnya (C:\xampp\htdocs\codeigniter) lalu tuliskan perintah:
+Setelah itu untuk menjalankan gunakan command line console dengan masuk ke folder aplikasi, misalnya (C:\xampp\htdocs\codeigniter4) lalu tuliskan perintah:
 ```
 php spark serve
 ```
 Untuk memeriksa hasil instalasi gunakan browser lalu buka alamat: http://localhost:8080. Hasilnya seperti berikut :   
 
-//image 2
+![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.2.jpg)
 
 # 2. Membuat tabel user
 
 Pertama buka aplikasi xampp terlebih dahulu kemudian nyalakan modul apache dan mysql. Lalu buat Database MySQL baru, Isi struktur tabel `user` seperti berikut :
 
-//image 3
+![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.3.jpg)
 
 # 3. Membuat Login Form
 
@@ -33,22 +33,22 @@ Setelah tabel dan database MySQL dibuat, langkah selanjutnya yaitu membuat form 
 ## Membuat file model
 Buat file php baru pada folder `Models`, seperti berikut : 
 
-//image 4
+![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.4.jpg)
 
 Kemudian tulis codenya seperti berikut : 
 
-//image 5
+![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.5.jpg)
 
 ## Membuat file form login
-Setelah itu buat file php baru untuk formnya pada folder `Views`. lalu buat codenya seperti ini : 
+Setelah itu buat file php baru untuk formnya pada folder `Views`. Lalu buat codenya seperti ini : 
 
-//image 6
+![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.6.jpg)
 
 Dimana jika username password ada di tabel user maka akan diredirect ke halaman Home nantinya dan jika melakukan login salah akan tetap di halaman login dan akan muncul peringatan (warning).
 
 ## Membuat file koneksi form
 
-Kemudian buat file php baru pada folder `Controllers`. Setelah itu tulis codenya seperti berikut : 
+Kemudian buat file php untuk menghubungkan form pada folder `Controllers`. Setelah itu tulis codenya seperti berikut : 
 
 ```
 <?php namespace App\Controllers;
@@ -93,7 +93,7 @@ class Login extends BaseController
 ```
 
 ## Membuat file halaman home
-Kemudian buat file php untuk halaman home ketika berhasil login pada folder `Views`. lalu tulis codenya seperti berikut : 
+Kemudian buat file php untuk halaman home ketika berhasil login pada folder `Views`. Setelah itu tulis codenya seperti berikut : 
 ```
 <!doctype html>
 <html lang="en">
@@ -125,21 +125,21 @@ Kemudian buat file php untuk halaman home ketika berhasil login pada folder `Vie
 ```
 
 ## Membuat file koneksi halaman home
-Buat file php untuk halaman baru pada folder `Controllers`. Kemudian buat codenya seperti berikut :
+Buat file php untuk menghubungkan halaman home pada folder `Controllers`. Kemudian buat codenya seperti berikut :
 
-//image 7
+![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.7.jpg)
 
 Setelah itu jalankan dengan mengakses http://localhost/login pada browser. Sehingga hasilnya seperti berikut : 
 
-//image 8
+![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.8.jpg)
 
-Jika melakukan login salah akan tetap di halaman login dan akan muncul peringatan (warning). 
+Jika melakukan login salah akan tetap di halaman login dan akan muncul peringatan. 
 
-//image 9
+![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.9.jpg)
 
 Jika username password benar atau ada di tabel user maka akan diredirect ke halaman Home. 
 
-//image 10
+![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/1.jpg)
 
 
 

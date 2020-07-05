@@ -31,7 +31,7 @@ Pertama buka aplikasi xampp terlebih dahulu kemudian nyalakan modul apache dan m
 Setelah tabel dan database MySQL dibuat, langkah selanjutnya yaitu membuat form login yaitu dengan membuka folder `App` pada CodeIgniter dengan text editor.
 
 ## Membuat file model
-Buat file php baru pada folder `Models`, seperti berikut : 
+Buat file php baru pada folder `Models` dimana fungsinya untuk menampung data, seperti berikut : 
 
 ![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.4.jpg)
 
@@ -40,7 +40,7 @@ Kemudian tulis codenya seperti berikut :
 ![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.5.jpg)
 
 ## Membuat file form login
-Setelah itu buat file php baru untuk formnya pada folder `Views`. Lalu buat codenya seperti ini : 
+Setelah itu buat file php baru pada folder `Views` yang nantinya akan menampilkan hasil form. Lalu buat codenya seperti ini : 
 
 ![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.6.jpg)
 
@@ -48,7 +48,7 @@ Dimana jika username password ada di tabel user maka akan diredirect ke halaman 
 
 ## Membuat file koneksi form
 
-Kemudian buat file php untuk menghubungkan form pada folder `Controllers`. Setelah itu tulis codenya seperti berikut : 
+Kemudian buat file php pada folder `Controllers` yang mana untuk mengambil data dari form dan kemudian akan diolah. Lalu tulis codenya seperti berikut : 
 
 ```
 <?php namespace App\Controllers;
@@ -93,7 +93,7 @@ class Login extends BaseController
 ```
 
 ## Membuat file halaman home
-Kemudian buat file php untuk halaman home ketika berhasil login pada folder `Views`. Setelah itu tulis codenya seperti berikut : 
+Kemudian buat file php untuk tampilan halaman home ketika berhasil login pada folder `Views`. Setelah itu tulis codenya seperti berikut : 
 ```
 <!doctype html>
 <html lang="en">
@@ -125,11 +125,11 @@ Kemudian buat file php untuk halaman home ketika berhasil login pada folder `Vie
 ```
 
 ## Membuat file koneksi halaman home
-Buat file php untuk menghubungkan halaman home pada folder `Controllers`. Kemudian buat codenya seperti berikut :
+Setelah itu buat file php untuk halaman home pada folder `Controllers`. Kemudian buat codenya seperti berikut :
 
 ![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.7.jpg)
 
-Setelah itu jalankan dengan mengakses http://localhost/login pada browser. Sehingga hasilnya seperti berikut : 
+Setelah itu jalankan dengan mengakses http://localhost:8080/login pada browser. Sehingga hasilnya seperti berikut : 
 
 ![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.8.jpg)
 

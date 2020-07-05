@@ -39,14 +39,14 @@ Kemudian tulis codenya seperti berikut :
 
 ![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.5.jpg)
 
-## Membuat file form login
+## Membuat tampilan form login
 Setelah itu buat file php baru pada folder `Views` yang nantinya akan menampilkan hasil form. Lalu buat codenya seperti ini : 
 
 ![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.6.jpg)
 
 Dimana jika username password ada di tabel user maka akan diredirect ke halaman Home nantinya dan jika melakukan login salah akan tetap di halaman login dan akan muncul peringatan (warning).
 
-## Membuat file koneksi form
+## Membuat koneksi form
 
 Kemudian buat file php pada folder `Controllers` yang mana untuk mengambil data dari form dan kemudian akan diolah. Lalu tulis codenya seperti berikut : 
 
@@ -92,7 +92,7 @@ class Login extends BaseController
 }
 ```
 
-## Membuat file halaman home
+## Membuat tampilan halaman home
 Kemudian buat file php untuk tampilan halaman home ketika berhasil login pada folder `Views`. Setelah itu tulis codenya seperti berikut : 
 ```
 <!doctype html>
@@ -124,8 +124,8 @@ Kemudian buat file php untuk tampilan halaman home ketika berhasil login pada fo
 </html>
 ```
 
-## Membuat file koneksi halaman home
-Setelah itu buat file php untuk halaman home pada folder `Controllers`. Kemudian buat codenya seperti berikut :
+## Membuat koneksi halaman home
+Selanjutnya buat file php untuk halaman home pada folder `Controllers`. Kemudian buat codenya seperti berikut :
 
 ![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.7.jpg)
 

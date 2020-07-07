@@ -8,7 +8,7 @@ yang sederhana dan struktur logis untuk mengakses pustaka.
 Sebelum memulai membuat form lakukan instalasi CI terlebih dahulu, dapat diinstal dengan beberapa cara yaitu: secara manual, menggunakan Composer , atau
 menggunakan Git. 
 Source CodeIgniter dapat didownload melalui https://codeigniter.com/download. 
-Kemudian extract file hasil download, letakkan di document root web yang akan dibuat (misal:htdocs di XAMPP).
+Kemudian extract file hasil download, letakkan di document root web yang akan dibuat (misalnya: c/xampp/htdocs). Setelah dipindahkan, ubah nama folder bawaan.
 
 ![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.1.jpg)
 
@@ -16,39 +16,70 @@ Setelah itu untuk menjalankan gunakan command line console dengan masuk ke folde
 ```
 php spark serve
 ```
+![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/1.1.jpg)
+
 Untuk memeriksa hasil instalasi gunakan browser lalu buka alamat: http://localhost:8080. Hasilnya seperti berikut :   
 
 ![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.2.jpg)
 
-# 2. Membuat tabel user
+# 2. Membuat Database Login
 
-Pertama buka aplikasi xampp terlebih dahulu kemudian nyalakan modul apache dan mysql. Lalu buat Database MySQL baru, Isi struktur tabel `user` seperti berikut :
+Langkah pertama buka aplikasi xampp terlebih dahulu kemudian nyalakan modul apache dan mysql.
+
+![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/1.3.jpg)
+
+Lalu buat Database MySQL baru beri nama tabel `user`, Isi struktur tabel `user` seperti berikut :
 
 ![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.3.jpg)
 
 # 3. Membuat Login Form
 
 Setelah tabel dan database MySQL dibuat, langkah selanjutnya yaitu membuat form login yaitu dengan membuka folder `App` pada CodeIgniter dengan text editor.
+## Edit Config
+Langkah pertama mengedit `Database.php` yang berlokasi di Codeigniter4/app/config. Ubah data menjadi seperti dibawah ini:
+```
+public $default = [
+		'DSN'      => '',
+		'hostname' => 'localhost',
+		'username' => 'root',
+		'password' => '',
+		'database' => 'tekweblanjut',
+		'DBDriver' => 'MySQLi',
+		'DBPrefix' => '',
+		'pConnect' => false,
+		'DBDebug'  => (ENVIRONMENT !== 'production'),
+		'cacheOn'  => false,
+		'cacheDir' => '',
+		'charset'  => 'utf8',
+		'DBCollat' => 'utf8_general_ci',
+		'swapPre'  => '',
+		'encrypt'  => false,
+		'compress' => false,
+		'strictOn' => false,
+		'failover' => [],
+		'port'     => 3306,
+	];
+```
 
 ## Membuat file model
-Buat file php baru pada folder `Models` dimana fungsinya untuk menampung data, seperti berikut : 
+Buat file php baru dengan nama `Mdl_user.php` yang berada di `/app/model` yang mana fungsinya adalah untuk menampung data, seperti berikut : 
 
 ![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.4.jpg)
 
-Kemudian tulis codenya seperti berikut : 
+Kemudian tulis codenya seperti ini: 
 
 ![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.5.jpg)
 
 ## Membuat tampilan form login
-Setelah itu buat file php baru pada folder `Views` yang nantinya akan menampilkan hasil form. Lalu buat codenya seperti ini : 
+Setelah itu buat file php baru kemudian beri nama `form.php` yang berada di `/app/views`, dimana nantinya akan menampilkan hasil form. Lalu buat codenya seperti ini : 
 
 ![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.6.jpg)
 
-Dimana jika username password ada di tabel user maka akan diredirect ke halaman Home nantinya dan jika melakukan login salah akan tetap di halaman login dan akan muncul peringatan (warning).
+Yang mana jika username password ada di tabel user/database maka akan diredirect ke halaman Home nantinya dan jika melakukan login salah akan tetap di halaman login dan akan muncul peringatan (warning).
 
-## Membuat koneksi form
+## Membuat controller login
 
-Kemudian buat file php pada folder `Controllers` yang mana untuk mengambil data dari form dan kemudian akan diolah. Lalu tulis codenya seperti berikut : 
+Kemudian buat file php lalu beri nama `Login.php` yang berada di `/app/controllers`, yang mana fungsinya untuk mengambil data dari form dan kemudian akan diolah. Lalu tulis codenya seperti berikut : 
 
 ```
 <?php namespace App\Controllers;
@@ -92,8 +123,8 @@ class Login extends BaseController
 }
 ```
 
-## Membuat tampilan halaman home
-Kemudian buat file php untuk tampilan halaman home ketika berhasil login pada folder `Views`. Setelah itu tulis codenya seperti berikut : 
+## Membuat view halaman home
+Kemudian buat file php untuk tampilan halaman home ketika berhasil login. Beri nama file `user_view.php` yang berada di `/app/views`. Setelah itu tulis codenya seperti berikut : 
 ```
 <!doctype html>
 <html lang="en">
@@ -106,6 +137,11 @@ Kemudian buat file php untuk tampilan halaman home ketika berhasil login pada fo
     <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.0/css/bootstrap.min.css" integrity="sha384-9aIt2nRpC12Uk9gS9baDl411NQApFmC26EwAOH8WgZl5MYYxFfc+NcPb1dKGj7Sk" crossorigin="anonymous">
 
     <title>User</title>
+    <style rel="stylesheet" type="text/css">
+	  .jumbotron{
+	  background: linear-gradient(to bottom, rgba(115, 151, 210, 2), rgba(0, 0, 0, 0));
+    }
+    </style>
   </head>
   <body>
   <div class="jumbotron">
@@ -124,8 +160,8 @@ Kemudian buat file php untuk tampilan halaman home ketika berhasil login pada fo
 </html>
 ```
 
-## Membuat koneksi halaman home
-Selanjutnya buat file php untuk halaman home pada folder `Controllers`. Kemudian buat codenya seperti berikut :
+## Membuat controller halaman home
+Selanjutnya buat file php beri nama `User.php` untuk halaman home yang berada di `/app/controllers`. Kemudian buat codenya seperti berikut :
 
 ![](https://github.com/NugraheniS/Login_Form_CI_1800016132/blob/master/Codeigniter4/Pictures/0.7.jpg)
 
